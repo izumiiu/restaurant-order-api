@@ -1,0 +1,30 @@
+services:
+  shop01-mongo:                    # ชื่อ service ของ MongoDB (ตั้งเอง เช่น mongo)
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"             # เปิดเฉพาะเครื่องตัวเอง เหมือนที่ทำไว้
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]          # คำสั่งที่ใช้เช็ค (สำเร็จ = healthy)
+      interval: 10s        # เช็คทุก 10 วินาที
+      timeout: 5s          # ถ้าคำสั่งค้างนานกว่านี้ นับว่าไม่ผ่าน
+      retries: 5           # ไม่ผ่านติดกัน 5 ครั้ง = unhealthy
+      start_period: 10s    # ช่วงบู๊ต: ไม่ผ่านในช่วงนี้ยังไม่นับ
+
+  shop01-backend:                    # ชื่อ service ของ backend (ตั้งเอง เช่น api)
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3500:3500"
+    env_file: .env
+    environment:
+      DATABASE_URI: mongodb://shop01-mongo:27017/shop01  # host ใช้ชื่อ service ของ MongoDB ข้างบน
+    depends_on:
+      shop01-mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
+    external: true
