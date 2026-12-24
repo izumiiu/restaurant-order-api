@@ -198,7 +198,7 @@ npm run test:watch
 |---|---|
 | `db.test.ts` | การเชื่อมต่อ database ในเทส |
 | `health.test.ts` | `GET /health` → 200 |
-| `order.test.ts` | `GET /order/me` — ไม่มี token 401 / customer 200 / employee 403<br>`POST /order` — employee 403<br>`PATCH /order/:id/status` — customer 403 |
+| `order.test.ts` | `GET /order` — ไม่มี token 401 / customer 403 / employee 200<br>`POST /order` — ไม่ต้องมี token, บิลเปล่า 400<br>`PATCH /order/:id/status` — customer 403 |
 | `register.test.ts` | สมัครสำเร็จ 201 / username ซ้ำ 409 / ไม่ส่ง body 400 / `beforeEach` ล้าง DB จริง |
 
 ### Not covered

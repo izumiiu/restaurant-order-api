@@ -6,8 +6,6 @@ import type { OptionGroup } from "../model/Recipes.js";
 
 const getAllRecipes: RequestHandler = async (req, res) => {
 
-    console.log('req.user =', req.user);
-
     try{
         const allMenu = await Recipes.find().exec();
         res.json(allMenu);
