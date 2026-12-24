@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.*
+logs
+.git
+_notes
+backups
+Dockerfile.practice
+Dockerfile.single

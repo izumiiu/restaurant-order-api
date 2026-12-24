@@ -12,7 +12,10 @@
     "dev": "nodemon dist/server.js",
     "start": "node dist/server.js",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:clean": "docker compose down -v"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",

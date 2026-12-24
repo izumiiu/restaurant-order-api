@@ -29,3 +29,9 @@ Thumbs.db
 
 # Claude / AI notes (ไม่ใช่ส่วนหนึ่งของโปรเจกต์)
 _notes/
+
+#backups
+backups
+
+Dockerfile.practice
+Dockerfile.single
