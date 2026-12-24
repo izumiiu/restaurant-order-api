@@ -244,6 +244,9 @@ npm run test:watch
 
 ## Roadmap
 - [ ] React frontend
+- [ ] Employee dashboard
+  - [ ] เพิ่ม / ลบเมนู และตั้งราคาเอง (API มีแล้ว เหลือหน้าเว็บ)
+  - [ ] เปิด / ปิดร้าน (ยังไม่มีทั้ง API และหน้าเว็บ)
 - [x] Deployment
 - [ ] เทส business logic (state machine, ราคา, `orderCode`)
 - [ ] เทส menuController
